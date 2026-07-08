@@ -191,8 +191,10 @@ elif page == "Page 4 — Product Demand Segments":
                          labels={'color': 'Demand Cluster Assignment Tier'},
                          color_discrete_sequence=px.colors.qualitative.Safe)
     
-    fig_cls.update_traces(marker=dict(size=12, edgecolor='black', line_width=1), textposition='top center')
-    st.plotly_chart(fig_cls, use_container_width=True)
+    fig_cls.update_traces(
+    marker=dict(size=12, line=dict(color='black', width=1)), 
+    textposition='top center'
+)
     
     st.markdown("---")
     st.subheader("📋 Strategic Warehouse Stocking Assignment Directory")
