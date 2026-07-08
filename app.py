@@ -185,10 +185,12 @@ elif page == "Page 4 — Product Demand Segments":
     st.markdown("Product sub-categories grouped dynamically into meaningful stocking classes using K-Means Clustering.")
     
     # Display 2D PCA cluster visualization plot
-    fig_cls = px.scatter(df_cluster, x='PCA1', y='PCA2', hue=df_cluster['Cluster'].astype(str),
+    # FIXED: Changed 'hue' to 'color' and 'qualitative.Deep' to 'qualitative.Safe'
+    fig_cls = px.scatter(df_cluster, x='PCA1', y='PCA2', color=df_cluster['Cluster'].astype(str),
                          text='Sub-Category', title="Multi-Dimensional Demand Space Distribution (PCA Reduction Map)",
-                         labels={'hue': 'Demand Cluster Assignment Tier'},
-                         color_discrete_sequence=px.colors.qualitative.Deep)
+                         labels={'color': 'Demand Cluster Assignment Tier'},
+                         color_discrete_sequence=px.colors.qualitative.Safe)
+    
     fig_cls.update_traces(marker=dict(size=12, edgecolor='black', line_width=1), textposition='top center')
     st.plotly_chart(fig_cls, use_container_width=True)
     
